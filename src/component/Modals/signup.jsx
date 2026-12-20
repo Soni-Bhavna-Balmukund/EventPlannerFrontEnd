@@ -58,7 +58,7 @@ const Signup = () => {
   const handleClick = async() => {
     console.log(formdata);
     try{
-      const res = await axios.post("http://localhost:5000/users/",formdata)
+      const res = await axios.post("https://eventplannerbackend-1.onrender.com/users/",formdata)
       dispatch(showtoast({message:res.data.data.message,type:"success"}))
       dispatch(authFormModal(null))
     }
@@ -71,7 +71,7 @@ const Signup = () => {
   const handleLoginClick = async(e) => {
     e.preventDefault()
     try{
-      const res = await axios.post('http://localhost:5000/users/loginuser',logindata)
+      const res = await axios.post('https://eventplannerbackend-1.onrender.com/users/loginuser',logindata)
    
       if(res.data.status){
       localStorage.setItem('token',res.data.data.token)

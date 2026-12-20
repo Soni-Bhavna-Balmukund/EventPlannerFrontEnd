@@ -8,7 +8,7 @@ const SignupUseEffects = () =>{
     useEffect(()=>{
         const fetchBusinessGroup = async() =>{
             try{
-                const res = await axios.get('http://localhost:5000/businessgroup/allgroup')
+                const res = await axios.get('https://eventplannerbackend-1.onrender.com/businessgroup/allgroup')
                 const group = res.data.data.data
                 dispatch(grouptypes(group))
             }   
@@ -21,7 +21,7 @@ const SignupUseEffects = () =>{
     useEffect(()=>{
         const fetchBusinessCategory = async() =>{
             try{
-                const res =await axios.get('http://localhost:5000/businesscategory/allBusinessCategory')
+                const res =await axios.get('https://eventplannerbackend-1.onrender.com/businesscategory/allBusinessCategory')
                 const category = res.data.data.data
                 dispatch(categorytypes(category))
             }
@@ -35,7 +35,7 @@ const SignupUseEffects = () =>{
     useEffect(()=>{
         const fetchCountry = async() =>{
             try{
-                const res = await axios.get('http://localhost:5000/country/allcountry')
+                const res = await axios.get('https://eventplannerbackend-1.onrender.com/country/allcountry')
                 const country = res.data.data.data
                 dispatch(countries(country))
             }
@@ -49,7 +49,7 @@ const SignupUseEffects = () =>{
     useEffect(()=>{
         const fetchlocation = async() =>{
             try{
-                const res = await axios.get('http://localhost:5000/locations/allLocation')
+                const res = await axios.get('https://eventplannerbackend-1.onrender.com/locations/allLocation')
                 const location = res.data.data.data
                 dispatch(locations(location))
             }

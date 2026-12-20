@@ -17,10 +17,10 @@ const DeleteCategory = ({ data, modelopen }) => {
     const handleAdd = async () => {
         if (modelopen === 'deleteCategory') {
             if (del === data.cname) {
-                const res = await axios.delete(`http://localhost:5000/businesscategory/deleteCategory/${data._id}`)
+                const res = await axios.delete(`https://eventplannerbackend-1.onrender.com/businesscategory/deleteCategory/${data._id}`)
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
                 dispatch(closeAdminModal());
-                const updatedList = await axios.get("http://localhost:5000/businesscategory/allBusinessCategory");
+                const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/businesscategory/allBusinessCategory");
                 dispatch(categorytypes(updatedList.data.data.data));
             }
         }

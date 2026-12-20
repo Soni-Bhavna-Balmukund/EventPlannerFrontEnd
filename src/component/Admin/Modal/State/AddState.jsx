@@ -25,17 +25,17 @@ const AddState = ({ data, modelopen }) => {
   const handleAdd = async () => {
     try {
       if (modelopen === 'addStates') {
-        const res = await axios.post("http://localhost:5000/States", stateData);
+        const res = await axios.post("https://eventplannerbackend-1.onrender.com/States", stateData);
         dispatch(
           showtoast({ message: res.data.data.message, type: "success" })
         );
       }
       else if (modelopen === 'editStates') {
-        const res = await axios.put(`http://localhost:5000/States/updateState/${data._id}`, edit)
+        const res = await axios.put(`https://eventplannerbackend-1.onrender.com/States/updateState/${data._id}`, edit)
         dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
       }
       dispatch(closeAdminModal());
-      const updatedList = await axios.get("http://localhost:5000/States/readState");
+      const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/States/readState");
       dispatch(setStatedata(updatedList.data.data.data));
     } catch (error) {
       if (modelopen === 'addStates') {

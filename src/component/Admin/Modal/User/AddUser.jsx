@@ -38,16 +38,16 @@ const vendorRoleId = userrole?.find(role => role.userrole === "vendor")?._id;
     const handleAdd = async () => {
         try {
             if (modelopen === 'addUser') {
-                const res = await axios.post('http://localhost:5000/users/', userName)
+                const res = await axios.post('https://eventplannerbackend-1.onrender.com/users/', userName)
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
             }
             else if (modelopen === 'editUser') {
-                const res = await axios.put(`http://localhost:5000/users/updateuser/${data._id}`, edit)
+                const res = await axios.put(`https://eventplannerbackend-1.onrender.com/users/updateuser/${data._id}`, edit)
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
             }
           
                 dispatch(closeAdminModal())
-             const updatedList = await axios.get("http://localhost:5000/users/readuser")
+             const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/users/readuser")
                 dispatch(setUsers(updatedList.data.data.data))
         }
         catch (error) {

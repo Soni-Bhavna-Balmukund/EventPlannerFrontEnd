@@ -32,7 +32,7 @@ console.log(state,'ss')
   useEffect(() => {
     const fetchUserTypes = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/usertype/readUsertypes');
+        const res = await axios.get('https://eventplannerbackend-1.onrender.com/usertype/readUsertypes');
         const types = res.data.data.data;
         dispatch(custtypes(types)); // pass the entire array
         setcusttype(types); // (optional: for local usage)

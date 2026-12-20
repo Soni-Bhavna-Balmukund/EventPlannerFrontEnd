@@ -43,7 +43,7 @@ const filteredCities = city.filter(c => c.state?._id === formdata.state?._id && 
     
     const handleUpdate = async () => {
         try {
-            const res = await axios.put(`http://localhost:5000/users/updateuser/${user._id}`, formdata)
+            const res = await axios.put(`https://eventplannerbackend-1.onrender.com/users/updateuser/${user._id}`, formdata)
             dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
         } catch (error) {
             dispatch(showtoast({ message: error?.response?.message, type: 'error' }))

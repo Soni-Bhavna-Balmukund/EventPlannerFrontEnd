@@ -18,11 +18,11 @@ const DeleteCity = ({ data, modelopen }) => {
         if (modelopen === 'deleteCity') {
            
             if (del === data.locationName) {
-                const res = await axios.delete(`http://localhost:5000/locations/deleteLocation/${data._id}`)
+                const res = await axios.delete(`https://eventplannerbackend-1.onrender.com/locations/deleteLocation/${data._id}`)
     
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
                 dispatch(closeAdminModal());
-                const updatedList = await axios.get("http://localhost:5000/locations/allLocation");
+                const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/locations/allLocation");
                 dispatch(setCitiesData(updatedList.data.data.data));
             }
         }

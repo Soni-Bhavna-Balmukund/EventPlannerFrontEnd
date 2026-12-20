@@ -86,7 +86,7 @@ const EventPlacesFunction = () => {
         }
       }
 
-      const res = await axios.post('http://localhost:5000/addPlace/addPlace',allFormData,config)
+      const res = await axios.post('https://eventplannerbackend-1.onrender.com/addPlace/addPlace',allFormData,config)
       console.log(res,'res')
 
       if(res.data.data.status){
@@ -94,7 +94,7 @@ const EventPlacesFunction = () => {
         dispatch(showtoast({message:res.data.data.message,type:'success'}))
       }
 
-      const updatedList = await axios.get("http://localhost:5000/addPlace/allPlace");
+      const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/addPlace/allPlace");
             dispatch(setEventPlace(updatedList.data.data.data));
       setFormData(initialState);
       setImgPrev([]);

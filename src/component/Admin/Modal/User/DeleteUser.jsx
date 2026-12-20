@@ -16,12 +16,12 @@ const DeleteUser = ({ data,modelopen}) => {
         try {
             if (modelopen === 'deleteUser') {
                 if (del === data.username) {
-                    const res = await axios.delete(`http://localhost:5000/users/deleteuser/${data._id}`)
+                    const res = await axios.delete(`https://eventplannerbackend-1.onrender.com/users/deleteuser/${data._id}`)
                     
                     dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
                 }
                 dispatch(closeAdminModal())
-                const updatedList = await axios.get("http://localhost:5000/users/readuser")
+                const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/users/readuser")
                 dispatch(setUsers(updatedList.data.data.data))
             }
         } catch (error) {

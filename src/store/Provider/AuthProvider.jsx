@@ -19,7 +19,7 @@ const AuthProvider = ({children}) =>{
                     }
                 }
 
-                const res = await axios.post('http://localhost:5000/users/authverify',{},config)
+                const res = await axios.post('https://eventplannerbackend-1.onrender.com/users/authverify',{},config)
 
                 if(res.data.status){
                     // dispatch(authState(res.data.data.data))

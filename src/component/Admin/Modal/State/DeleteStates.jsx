@@ -17,11 +17,11 @@ const DeleteStates = ({data,modelopen}) => {
  if (modelopen === 'deleteStates') {
         // console.log(stateData.sname, data.sname, del, 'jk')
         if (del === data.sname) {
-          const res = await axios.delete(`http://localhost:5000/States/deleteState/${data._id}`)
+          const res = await axios.delete(`https://eventplannerbackend-1.onrender.com/States/deleteState/${data._id}`)
           console.log(res)
           dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
           dispatch(closeAdminModal());
-                const updatedList = await axios.get("http://localhost:5000/States/readState");
+                const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/States/readState");
                 dispatch(setStatedata(updatedList.data.data.data));
         }
       }

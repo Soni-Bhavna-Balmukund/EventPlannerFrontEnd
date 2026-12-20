@@ -9,7 +9,7 @@ const UseEffectsFile = () => {
   useEffect(() => {
     const fetchUserTypes = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/usertype/readUsertypes');
+        const res = await axios.get('https://eventplannerbackend-1.onrender.com/usertype/readUsertypes');
         const types = res.data.data.data;
         dispatch(Userrole(types)); // pass the entire array
         // setcusttype(types); // (optional: for local usage)
@@ -23,7 +23,7 @@ const UseEffectsFile = () => {
   useEffect(()=>{
      const fetchUserTypes = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/usertype/readUsertypes');
+        const res = await axios.get('https://eventplannerbackend-1.onrender.com/usertype/readUsertypes');
         const types = res.data.data.data;
         dispatch(setUSerRoles(types)); 
       } catch (error) {
@@ -37,7 +37,7 @@ const UseEffectsFile = () => {
   useEffect(() => {
     const fetchState = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/States/readState')
+        const res = await axios.get('https://eventplannerbackend-1.onrender.com/States/readState')
         const states = res.data.data.data
         dispatch(setStatedata(states))
       } catch (error) {
@@ -50,7 +50,7 @@ const UseEffectsFile = () => {
   useEffect(()=>{
     const fetchCities = async() =>{
       try{
-      const res = await axios.get('http://localhost:5000/locations/allLocation')
+      const res = await axios.get('https://eventplannerbackend-1.onrender.com/locations/allLocation')
       const city = res.data.data.data
       dispatch(setCitiesData(city))
       }catch(error){
@@ -63,7 +63,7 @@ const UseEffectsFile = () => {
   useEffect(()=>{
       const fetchUser =async() =>{
       try{
-      const res = await axios.get('http://localhost:5000/users/readuser')
+      const res = await axios.get('https://eventplannerbackend-1.onrender.com/users/readuser')
       const data = res.data.data.data
       dispatch(setUsers(data))
       }
@@ -77,7 +77,7 @@ const UseEffectsFile = () => {
    useEffect(()=>{
           const fetchEventPlaces = async() =>{
               try{
-                  const res =await axios.get('http://localhost:5000/addPlace/allPlace')
+                  const res =await axios.get('https://eventplannerbackend-1.onrender.com/addPlace/allPlace')
                   const place = res.data.data.data
                   dispatch(setEventPlace(place))
                   console.log(place,'plp')
@@ -92,7 +92,7 @@ const UseEffectsFile = () => {
         useEffect(()=>{
           const fetchAreas = async() =>{
               try{
-                  const res =await axios.get('http://localhost:5000/Area/allArea')
+                  const res =await axios.get('https://eventplannerbackend-1.onrender.com/Area/allArea')
                   const area = res.data.data.data
                   dispatch(setAreaData(area))
                   console.log(area,'plp')

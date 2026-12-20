@@ -29,14 +29,14 @@ const AddArea = ({ data, modelopen }) => {
   const handleAdd = async () => {
     try {
       if (modelopen === 'addArea') {
-        const res = await axios.post("http://localhost:5000/Area/", AreaData);
+        const res = await axios.post("https://eventplannerbackend-1.onrender.com/Area/", AreaData);
         dispatch(showtoast({ message: res.data.data.message, type: "success" }));
       } else if (modelopen === 'editArea') {
-        const res = await axios.put(`http://localhost:5000/Area/updateArea/${data._id}`, edit)
+        const res = await axios.put(`https://eventplannerbackend-1.onrender.com/Area/updateArea/${data._id}`, edit)
         dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
       }
       dispatch(closeAdminModal());
-      const updatedList = await axios.get("http://localhost:5000/Area/allArea");
+      const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/Area/allArea");
       dispatch(setAreaData(updatedList.data.data.data));
       console.log(updatedList,'up')
     } catch (error) {

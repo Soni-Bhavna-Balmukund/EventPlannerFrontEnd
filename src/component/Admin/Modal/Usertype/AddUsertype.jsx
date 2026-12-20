@@ -26,24 +26,24 @@ const AddUsertype = ({ data, modelopen }) => {
     const handleAdd = async () => {
         try {
             if (modelopen === 'addUsertype') {
-                const res = await axios.post('http://localhost:5000/usertype', usertypeName)
+                const res = await axios.post('https://eventplannerbackend-1.onrender.com/usertype', usertypeName)
                 console.log(res,'user added', res.data.data.message)
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
             }
             else if (modelopen === 'editUsertype') {
-                const res = await axios.put(`http://localhost:5000/usertype/updateUsertype/${data._id}`, usertypeName)
+                const res = await axios.put(`https://eventplannerbackend-1.onrender.com/usertype/updateUsertype/${data._id}`, usertypeName)
                 dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
                 console.log(res.data.data.message, 'edit',res)
             }
             else if(modelopen==='deleteUsertype'){
                 if (del === data.userrole) {
-                    const res = await axios.delete(`http://localhost:5000/usertype/deleteUsertype/${data._id}`)
+                    const res = await axios.delete(`https://eventplannerbackend-1.onrender.com/usertype/deleteUsertype/${data._id}`)
                     console.log('first')
                     dispatch(showtoast({ message: res.data.data.message, type: 'success' }))
                 }
             }
                 dispatch(closeAdminModal())
-             const updatedList = await axios.get("http://localhost:5000/usertype/readUsertypes")
+             const updatedList = await axios.get("https://eventplannerbackend-1.onrender.com/usertype/readUsertypes")
                 dispatch(Userrole(updatedList.data.data.data))
         }
         catch (error) {
